@@ -27,8 +27,6 @@ Closes #426.
 | `app/composables/useDocumentTitle.ts` | Added the composable that maps routes to their existing nav message keys and reads the document store for entity pages. |
 | `app/layouts/default.vue` | Calls the composable once so every route is covered without a per-page convention. |
 </details>
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
 """
 
 
@@ -203,7 +201,7 @@ class Rules(unittest.TestCase):
         self.assertBlocked(body, "table")
 
     def test_missing_details_block(self):
-        body = GOOD_BODY.split("<details>")[0] + "🤖 Generated with Claude Code"
+        body = GOOD_BODY.split("<details>")[0]
         self.assertBlocked(body, "details")
 
     def test_table_cell_over_25_words(self):
@@ -214,9 +212,7 @@ class Rules(unittest.TestCase):
         self.assertBlocked(body, "25")
 
     def test_closes_outside_why_is_refused(self):
-        body = without_line(GOOD_BODY, "Closes #426.").replace(
-            "🤖 Generated", "Closes #426\n\n🤖 Generated"
-        )
+        body = without_line(GOOD_BODY, "Closes #426.") + "\nCloses #426\n"
         self.assertBlocked(body, "Why")
 
     def test_fixes_keyword_outside_why_is_refused(self):
