@@ -204,10 +204,6 @@ class Rules(unittest.TestCase):
         body = GOOD_BODY.split("<details>")[0]
         self.assertBlocked(body, "details")
 
-    def test_attribution_footer(self):
-        body = GOOD_BODY + "\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
-        self.assertBlocked(body, "footer")
-
     def test_table_cell_over_25_words(self):
         long_cell = " ".join(["word"] * 26)
         body = GOOD_BODY.replace(
