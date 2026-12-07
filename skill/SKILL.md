@@ -43,8 +43,6 @@ Closes #123.
 | `path/to/file.ts` | Past-tense verb first, symbol in backticks, one or two sentences: what it does and what it enables or prevents. |
 | `locales/*/settings.json` | Files changed for one reason share a row. |
 </details>
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ```
 
 ## Filling each slot

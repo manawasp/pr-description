@@ -42,5 +42,3 @@ Closes #423.
 | `src/frontend/package.json`, `pnpm-lock.yaml` | Added the icon collections the scan installs. |
 | `docs/specs/LANDING.md`, `CLAUDE.md`, `src/tauri/README.md` | Recorded the decision in §5.3, the environment variables and an "App-origin security headers" section, and why `frame-ancestors 'none'` does not affect the Tauri window. |
 </details>
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)

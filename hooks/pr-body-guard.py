@@ -169,7 +169,8 @@ def problems_in(body, cwd=None):
     problems = []
     details = DETAILS_RE.findall(body)
     visible = DETAILS_RE.sub("", body)
-    visible = "\n".join(l for l in visible.splitlines() if "Generated with" not in l)
+    if "Generated with [Claude Code]" in body:
+        problems.append("remove the `Generated with Claude Code` footer: PR bodies carry no attribution")
 
     spans = section_spans(visible)
     for heading in REQUIRED_HEADINGS:
